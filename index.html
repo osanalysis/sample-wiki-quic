@@ -13,8 +13,6 @@
       padding: 0;
       min-height: 100vh;
     }
-
-    /* Top Navigation Tabs */
     .navbar {
       background: #ffffff;
       border-bottom: 1px solid #e5e7eb;
@@ -35,28 +33,11 @@
       background: transparent;
       color: #4b5563;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .tab-btn:hover {
-      background: #f3f4f6;
-      color: #111827;
-    }
-    .tab-btn.active {
-      background: #eff6ff;
-      color: #2563eb;
-    }
-
-    /* Main Layout Wrapper */
-    .main-wrapper {
-      display: flex;
-      justify-content: center;
-      padding: 36px 16px;
-    }
-    .hidden {
-      display: none !important;
-    }
-
-    /* Quiz Card Styles */
+    .tab-btn:hover { background: #f3f4f6; color: #111827; }
+    .tab-btn.active { background: #eff6ff; color: #2563eb; }
+    .main-wrapper { display: flex; justify-content: center; padding: 36px 16px; }
+    .hidden { display: none !important; }
     .card {
       background: #ffffff;
       width: 100%;
@@ -65,21 +46,9 @@
       border-radius: 12px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
-    .progress {
-      font-size: 0.9rem;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-    h2 {
-      margin: 0 0 20px;
-      font-size: 1.4rem;
-    }
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
+    .progress { font-size: 0.9rem; color: #6b7280; margin-bottom: 8px; }
+    h2 { margin: 0 0 20px; font-size: 1.4rem; }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
     .option-btn {
       padding: 12px 16px;
       text-align: left;
@@ -88,23 +57,15 @@
       border-radius: 8px;
       background: #fff;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .option-btn:hover {
-      border-color: #93c5fd;
-      background: #f8fafc;
-    }
+    .option-btn:hover { border-color: #93c5fd; background: #f8fafc; }
     .option-btn.selected {
       border-color: #2563eb;
       background: #eff6ff;
       font-weight: 600;
       color: #1d4ed8;
     }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .nav { display: flex; justify-content: space-between; gap: 12px; }
     button.nav-btn {
       padding: 10px 20px;
       font-size: 1rem;
@@ -113,32 +74,12 @@
       cursor: pointer;
       font-weight: 600;
     }
-    #back-btn {
-      background: #e5e7eb;
-      color: #374151;
-    }
-    #back-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    #next-btn {
-      background: #2563eb;
-      color: #ffffff;
-      margin-left: auto;
-    }
-    #next-btn:disabled {
-      background: #93c5fd;
-      cursor: not-allowed;
-    }
-    .result-box {
-      text-align: center;
-    }
-    .score {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #2563eb;
-      margin: 12px 0;
-    }
+    #back-btn { background: #e5e7eb; color: #374151; }
+    #back-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    #next-btn { background: #2563eb; color: #ffffff; margin-left: auto; }
+    #next-btn:disabled { background: #93c5fd; cursor: not-allowed; }
+    .result-box { text-align: center; }
+    .score { font-size: 2.5rem; font-weight: 800; color: #2563eb; margin: 12px 0; }
     .review {
       text-align: left;
       margin-top: 20px;
@@ -146,23 +87,10 @@
       border-top: 1px solid #e5e7eb;
       padding-top: 14px;
     }
-    .review p {
-      margin: 6px 0;
-    }
-
-    /* Downloads Section Styles */
-    .docs-section {
-      width: 100%;
-      max-width: 900px;
-    }
-    .docs-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .docs-header p {
-      color: #6b7280;
-      margin-top: 6px;
-    }
+    .review p { margin: 6px 0; }
+    .docs-section { width: 100%; max-width: 900px; }
+    .docs-header { text-align: center; margin-bottom: 28px; }
+    .docs-header p { color: #6b7280; margin-top: 6px; }
     .docs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -176,16 +104,8 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s ease;
     }
-    .doc-card:hover {
-      transform: translateY(-3px);
-    }
-    .doc-thumb-link {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
+    .doc-thumb-link { text-decoration: none; color: inherit; display: block; }
     .doc-thumb {
       height: 170px;
       background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
@@ -193,14 +113,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
       border-bottom: 1px solid #e5e7eb;
     }
-    .doc-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .doc-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .pdf-badge {
       background: #dc2626;
       color: #ffffff;
@@ -208,30 +123,12 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
-      letter-spacing: 0.5px;
       margin-top: 8px;
     }
-    .doc-info {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    .doc-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 0 0 6px;
-    }
-    .doc-desc {
-      font-size: 0.9rem;
-      color: #6b7280;
-      margin: 0 0 16px;
-      flex-grow: 1;
-    }
-    .doc-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .doc-info { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .doc-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; }
+    .doc-desc { font-size: 0.9rem; color: #6b7280; margin: 0 0 16px; flex-grow: 1; }
+    .doc-actions { display: flex; gap: 8px; }
     .doc-btn {
       flex: 1;
       text-align: center;
@@ -240,35 +137,19 @@
       font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
-      cursor: pointer;
     }
-    .btn-open {
-      background: #2563eb;
-      color: #ffffff;
-    }
-    .btn-open:hover {
-      background: #1d4ed8;
-    }
-    .btn-download {
-      background: #e5e7eb;
-      color: #374151;
-    }
-    .btn-download:hover {
-      background: #d1d5db;
-    }
+    .btn-open { background: #2563eb; color: #ffffff; }
+    .btn-download { background: #e5e7eb; color: #374151; }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Tabs -->
   <nav class="navbar">
     <button class="tab-btn active" id="tab-quiz" onclick="switchTab('quiz')">Quiz</button>
     <button class="tab-btn" id="tab-downloads" onclick="switchTab('downloads')">Downloads</button>
   </nav>
 
   <div class="main-wrapper">
-
-    <!-- TAB 1: QUIZ VIEW -->
     <div class="card" id="quiz-view">
       <div id="quiz-container">
         <div class="progress" id="progress-text">Question 1 of 5</div>
@@ -281,7 +162,6 @@
       </div>
     </div>
 
-    <!-- TAB 2: DOWNLOADS VIEW -->
     <section class="docs-section hidden" id="downloads-view">
       <div class="docs-header">
         <h2>Downloads</h2>
@@ -289,54 +169,38 @@
       </div>
       <div class="docs-grid" id="downloads-grid"></div>
     </section>
-
   </div>
 
   <script>
-    /* ================= TAB SWITCHING ================= */
     function switchTab(tabName) {
-      const quizView = document.getElementById("quiz-view");
-      const downloadsView = document.getElementById("downloads-view");
-      const tabQuiz = document.getElementById("tab-quiz");
-      const tabDownloads = document.getElementById("tab-downloads");
-
-      if (tabName === "quiz") {
-        quizView.classList.remove("hidden");
-        downloadsView.classList.add("hidden");
-        tabQuiz.classList.add("active");
-        tabDownloads.classList.remove("active");
-      } else {
-        quizView.classList.add("hidden");
-        downloadsView.classList.remove("hidden");
-        tabQuiz.classList.remove("active");
-        tabDownloads.classList.add("active");
-      }
+      const isQuiz = tabName === "quiz";
+      document.getElementById("quiz-view").classList.toggle("hidden", !isQuiz);
+      document.getElementById("downloads-view").classList.toggle("hidden", isQuiz);
+      document.getElementById("tab-quiz").classList.toggle("active", isQuiz);
+      document.getElementById("tab-downloads").classList.toggle("active", !isQuiz);
     }
 
-    /* ================= DOWNLOADS DATA ================= */
     const downloadsList = [
       {
         title: "Exam P - Dr. Finan",
         description: "A Probability Course for the Actuary Exam P study guide and practice problems.",
         fileName: "Exam P - Dr Finan.pdf",
-        thumbnailUrl: "" // Optional: add an image filename like "exam-p-thumb.png"
+        thumbnailUrl: ""
       }
     ];
 
     function renderDownloads() {
       const grid = document.getElementById("downloads-grid");
-      grid.innerHTML = "";
-
-      downloadsList.forEach(doc => {
+      grid.innerHTML = downloadsList.map(doc => {
         const safeUrl = encodeURI(doc.fileName);
-        const thumbContent = doc.thumbnailUrl
+        const thumb = doc.thumbnailUrl
           ? `<img src="${encodeURI(doc.thumbnailUrl)}" alt="${doc.title}" />`
-          : `<span style="font-size: 2.8rem;">📄</span><span class="pdf-badge">PDF</span>`;
+          : `<span style="font-size:2.8rem;">📄</span><span class="pdf-badge">PDF</span>`;
 
-        grid.innerHTML += `
+        return `
           <div class="doc-card">
             <a class="doc-thumb-link" href="${safeUrl}" target="_blank" rel="noopener">
-              <div class="doc-thumb">${thumbContent}</div>
+              <div class="doc-thumb">${thumb}</div>
             </a>
             <div class="doc-info">
               <h3 class="doc-title">${doc.title}</h3>
@@ -346,96 +210,70 @@
                 <a class="doc-btn btn-download" href="${safeUrl}" download="${doc.fileName}">Download</a>
               </div>
             </div>
-          </div>
-        `;
-      });
+          </div>`;
+      }).join("");
     }
 
-    /* ================= QUIZ LOGIC ================= */
     const questions = [
-      {
-        question: "What is 6 × 7?",
-        options: ["36", "42", "48", "54"],
-        correct: 1
-      },
-      {
-        question: "What is 8 × 9?",
-        options: ["64", "72", "81", "63"],
-        correct: 1
-      },
-      {
-        question: "What is 4 × 12?",
-        options: ["44", "46", "48", "52"],
-        correct: 2
-      },
-      {
-        question: "What is 7 × 8?",
-        options: ["54", "56", "58", "64"],
-        correct: 1
-      },
-      {
-        question: "What is 9 × 6?",
-        options: ["45", "52", "54", "56"],
-        correct: 2
-      }
+      { question: "What is 6 × 7?", options: ["36", "42", "48", "54"], correct: 1 },
+      { question: "What is 8 × 9?", options: ["64", "72", "81", "63"], correct: 1 },
+      { question: "What is 4 × 12?", options: ["44", "46", "48", "52"], correct: 2 },
+      { question: "What is 7 × 8?", options: ["54", "56", "58", "64"], correct: 1 },
+      { question: "What is 9 × 6?", options: ["45", "52", "54", "56"], correct: 2 }
     ];
 
     let currentIndex = 0;
     const userAnswers = new Array(questions.length).fill(null);
 
-    const progressText = document.getElementById("progress-text");
-    const questionText = document.getElementById("question-text");
-    const optionsContainer = document.getElementById("options-container");
-    const backBtn = document.getElementById("back-btn");
-const nextBtn = document.getElementById("next-btn");
-function renderQuestion() {
-const q = questions[currentIndex];
-progressText.textContent = Question ${currentIndex + 1} of ${questions.length};
-questionText.textContent = q.question;
-optionsContainer.innerHTML = "";
-q.options.forEach((optionText, idx) => {
-const btn = document.createElement("button");
-btn.className = "option-btn";
-if (userAnswers[currentIndex] === idx) {
-btn.classList.add("selected");
-}
-btn.textContent = optionText;
-btn.onclick = () => selectOption(idx);
-optionsContainer.appendChild(btn);
-});
-backBtn.disabled = currentIndex === 0;
-nextBtn.disabled = userAnswers[currentIndex] === null;
-nextBtn.textContent = currentIndex === questions.length - 1 ? "Finish" : "Next";
-}
-function selectOption(optionIdx) {
-userAnswers[currentIndex] = optionIdx;
-renderQuestion();
-}
-function prevQuestion() {
-if (currentIndex > 0) {
-currentIndex--;
-renderQuestion();
-}
-}
-function nextQuestion() {
-if (currentIndex < questions.length - 1) {
-currentIndex++;
-renderQuestion();
-} else {
-showResults();
-}
-}
-function showResults() {
-let score = 0;
-let reviewHTML = "";
-questions.forEach((q, idx) => {
-const chosen = userAnswers[idx];
-const isCorrect = chosen === q.correct;
-if (isCorrect) score++;
-reviewHTML += <p> <strong>Q${idx + 1}:</strong> ${q.question} —  Your answer: <strong>${q.options[chosen]}</strong>  ${isCorrect ? "✅ (+1)" : ❌ (0 — Correct: ${q.options[q.correct]})} </p>;
-});
-document.getElementById("quiz-container").innerHTML = <div class="result-box"> <h2>Quiz Complete!</h2> <div class="score">${score} / ${questions.length}</div> <button class="nav-btn" style="background:#2563eb;color:#fff;" onclick="location.reload()">Try Again</button> <div class="review">${reviewHTML}</div> </div>;
-}
-// Initialize both views
-renderQuestion();
-renderDownloads();
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById("progress-text").textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById("question-text").textContent = q.question;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+        btn.textContent = opt;
+        btn.onclick = () => { userAnswers[currentIndex] = idx; renderQuestion(); };
+        container.appendChild(btn);
+      });
+
+      document.getElementById("back-btn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.disabled = userAnswers[currentIndex] === null;
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Finish" : "Next";
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        let score = 0;
+        const review = questions.map((q, idx) => {
+          const ok = userAnswers[idx] === q.correct;
+          if (ok) score++;
+          return `<p><strong>Q${idx + 1}:</strong> ${q.question} — Your answer: <strong>${q.options[userAnswers[idx]]}</strong> ${ok ? "✅ (+1)" : `❌ (0 — Correct: ${q.options[q.correct]})`}</p>`;
+        }).join("");
+
+        document.getElementById("quiz-container").innerHTML = `
+          <div class="result-box">
+            <h2>Quiz Complete!</h2>
+            <div class="score">${score} / ${questions.length}</div>
+            <button class="nav-btn" style="background:#2563eb;color:#fff;" onclick="location.reload()">Try Again</button>
+            <div class="review">${review}</div>
+          </div>`;
+      }
+    }
+
+    renderQuestion();
+    renderDownloads();
+  </script>
+</body>
+</html>
