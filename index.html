@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick & Downloads</title>
+  <title>Quiz & Downloads</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -56,7 +56,7 @@
       display: none !important;
     }
 
-    /* Quick (Quiz) Card Styles */
+    /* Quiz Card Styles */
     .card {
       background: #ffffff;
       width: 100%;
@@ -165,8 +165,9 @@
     }
     .docs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
+      justify-content: center;
     }
     .doc-card {
       background: #ffffff;
@@ -186,7 +187,7 @@
       display: block;
     }
     .doc-thumb {
-      height: 160px;
+      height: 170px;
       background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
       display: flex;
       flex-direction: column;
@@ -261,14 +262,14 @@
 
   <!-- Top Navigation Tabs -->
   <nav class="navbar">
-    <button class="tab-btn active" id="tab-quick" onclick="switchTab('quick')">Quick</button>
+    <button class="tab-btn active" id="tab-quiz" onclick="switchTab('quiz')">Quiz</button>
     <button class="tab-btn" id="tab-downloads" onclick="switchTab('downloads')">Downloads</button>
   </nav>
 
   <div class="main-wrapper">
 
-    <!-- TAB 1: QUICK VIEW -->
-    <div class="card" id="quick-view">
+    <!-- TAB 1: QUIZ VIEW -->
+    <div class="card" id="quiz-view">
       <div id="quiz-container">
         <div class="progress" id="progress-text">Question 1 of 5</div>
         <h2 id="question-text"></h2>
@@ -284,7 +285,7 @@
     <section class="docs-section hidden" id="downloads-view">
       <div class="docs-header">
         <h2>Downloads</h2>
-        <p>Click any thumbnail to open the file in your browser, or download it directly.</p>
+        <p>Click the thumbnail to open the PDF in your browser, or click Download to save it.</p>
       </div>
       <div class="docs-grid" id="downloads-grid"></div>
     </section>
@@ -294,44 +295,31 @@
   <script>
     /* ================= TAB SWITCHING ================= */
     function switchTab(tabName) {
-      const quickView = document.getElementById("quick-view");
+      const quizView = document.getElementById("quiz-view");
       const downloadsView = document.getElementById("downloads-view");
-      const tabQuick = document.getElementById("tab-quick");
+      const tabQuiz = document.getElementById("tab-quiz");
       const tabDownloads = document.getElementById("tab-downloads");
 
-      if (tabName === "quick") {
-        quickView.classList.remove("hidden");
+      if (tabName === "quiz") {
+        quizView.classList.remove("hidden");
         downloadsView.classList.add("hidden");
-        tabQuick.classList.add("active");
+        tabQuiz.classList.add("active");
         tabDownloads.classList.remove("active");
       } else {
-        quickView.classList.add("hidden");
+        quizView.classList.add("hidden");
         downloadsView.classList.remove("hidden");
-        tabQuick.classList.remove("active");
+        tabQuiz.classList.remove("active");
         tabDownloads.classList.add("active");
       }
     }
 
     /* ================= DOWNLOADS DATA ================= */
-    // Add your uploaded files and thumbnail images here!
     const downloadsList = [
       {
-        title: "Multiplication Table Chart (1–12)",
-        description: "Printable reference sheet covering all basic multiplication facts.",
-        fileUrl: "multiplication-chart.pdf",
-        thumbnailUrl: "" // Optional: add an image filename like "thumb1.png"
-      },
-      {
-        title: "Quick Mental Math Tricks",
-        description: "Step-by-step guide for multiplying large numbers faster.",
-        fileUrl: "mental-math-tricks.pdf",
-        thumbnailUrl: ""
-      },
-      {
-        title: "Practice Worksheet & Answers",
-        description: "Extra 20 practice problems with a complete answer key.",
-        fileUrl: "practice-worksheet.pdf",
-        thumbnailUrl: ""
+        title: "Exam P - Dr. Finan",
+        description: "A Probability Course for the Actuary Exam P study guide and practice problems.",
+        fileName: "Exam P - Dr Finan.pdf",
+        thumbnailUrl: "" // Optional: add an image filename like "exam-p-thumb.png"
       }
     ];
 
@@ -340,21 +328,22 @@
       grid.innerHTML = "";
 
       downloadsList.forEach(doc => {
+        const safeUrl = encodeURI(doc.fileName);
         const thumbContent = doc.thumbnailUrl
-          ? `<img src="${doc.thumbnailUrl}" alt="${doc.title}" />`
-          : `<span style="font-size: 2.6rem;">📄</span><span class="pdf-badge">PDF</span>`;
+          ? `<img src="${encodeURI(doc.thumbnailUrl)}" alt="${doc.title}" />`
+          : `<span style="font-size: 2.8rem;">📄</span><span class="pdf-badge">PDF</span>`;
 
         grid.innerHTML += `
           <div class="doc-card">
-            <a class="doc-thumb-link" href="${doc.fileUrl}" target="_blank" rel="noopener">
+            <a class="doc-thumb-link" href="${safeUrl}" target="_blank" rel="noopener">
               <div class="doc-thumb">${thumbContent}</div>
             </a>
             <div class="doc-info">
               <h3 class="doc-title">${doc.title}</h3>
               <p class="doc-desc">${doc.description}</p>
               <div class="doc-actions">
-                <a class="doc-btn btn-open" href="${doc.fileUrl}" target="_blank" rel="noopener">Open</a>
-                <a class="doc-btn btn-download" href="${doc.fileUrl}" download>Download</a>
+                <a class="doc-btn btn-open" href="${safeUrl}" target="_blank" rel="noopener">Open</a>
+                <a class="doc-btn btn-download" href="${safeUrl}" download="${doc.fileName}">Download</a>
               </div>
             </div>
           </div>
@@ -391,3 +380,62 @@
       }
     ];
 
+    let currentIndex = 0;
+    const userAnswers = new Array(questions.length).fill(null);
+
+    const progressText = document.getElementById("progress-text");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const backBtn = document.getElementById("back-btn");
+const nextBtn = document.getElementById("next-btn");
+function renderQuestion() {
+const q = questions[currentIndex];
+progressText.textContent = Question ${currentIndex + 1} of ${questions.length};
+questionText.textContent = q.question;
+optionsContainer.innerHTML = "";
+q.options.forEach((optionText, idx) => {
+const btn = document.createElement("button");
+btn.className = "option-btn";
+if (userAnswers[currentIndex] === idx) {
+btn.classList.add("selected");
+}
+btn.textContent = optionText;
+btn.onclick = () => selectOption(idx);
+optionsContainer.appendChild(btn);
+});
+backBtn.disabled = currentIndex === 0;
+nextBtn.disabled = userAnswers[currentIndex] === null;
+nextBtn.textContent = currentIndex === questions.length - 1 ? "Finish" : "Next";
+}
+function selectOption(optionIdx) {
+userAnswers[currentIndex] = optionIdx;
+renderQuestion();
+}
+function prevQuestion() {
+if (currentIndex > 0) {
+currentIndex--;
+renderQuestion();
+}
+}
+function nextQuestion() {
+if (currentIndex < questions.length - 1) {
+currentIndex++;
+renderQuestion();
+} else {
+showResults();
+}
+}
+function showResults() {
+let score = 0;
+let reviewHTML = "";
+questions.forEach((q, idx) => {
+const chosen = userAnswers[idx];
+const isCorrect = chosen === q.correct;
+if (isCorrect) score++;
+reviewHTML += <p> <strong>Q${idx + 1}:</strong> ${q.question} —  Your answer: <strong>${q.options[chosen]}</strong>  ${isCorrect ? "✅ (+1)" : ❌ (0 — Correct: ${q.options[q.correct]})} </p>;
+});
+document.getElementById("quiz-container").innerHTML = <div class="result-box"> <h2>Quiz Complete!</h2> <div class="score">${score} / ${questions.length}</div> <button class="nav-btn" style="background:#2563eb;color:#fff;" onclick="location.reload()">Try Again</button> <div class="review">${reviewHTML}</div> </div>;
+}
+// Initialize both views
+renderQuestion();
+renderDownloads();
